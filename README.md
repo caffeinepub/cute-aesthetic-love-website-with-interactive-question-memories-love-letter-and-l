@@ -1,2 +1,3 @@
-# cute-aesthetic-love-website-with-interactive-question-memories-love-letter-and-l
-Exported from Caffeine project: Fix Love Jar quiz progression and completion popup; restyle Our Memories quotes and heart icon placement
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

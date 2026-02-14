@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Valentine’s Day interactive page with a “Fill Me Jar” quiz, an “Our Memory” block, and a completion pop-up message.",
+  "architectural_notes": [],
+  "known_issues": [
+    "Fill Me Jar: after getting Q1 wrong, the Next Question button appears but clicking it does not advance to the next question."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-update-the-love-jar-game-so-users-can-always-advance-to-the-next-question-after-selecting-an-answer-even-if-the-answer-is-wrong-and-fix-the-current-bug-where-clicking-next-question-after-getting-question-1-wrong-does-not-advance",
+      "title": "Update the Love Jar game so users can always advance to the next question after selecting an answer (even if the answer is wrong), and fix the current bug where clicking “Next Question” after getting question 1 wrong does not advance.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-change-the-love-jar-fill-and-completion-logic-so-the-jar-fills-only-when-an-answer-is-correct-and-show-the-completion-pop-up-only-when-all-questions-are-answered-correctly-the-completion-pop-up-content-must-be-exactly-baby-you-got-everything-correct-and-yes-happy-valentine-s-day-i-love-you-so-much",
+      "title": "Change the Love Jar fill and completion logic so the jar fills only when an answer is correct, and show the completion pop-up only when all questions are answered correctly. The completion pop-up content must be exactly:\n\nBaby, you got everything correct… and yes, Happy Valentine’s Day. 💕\nI love you so much. 💖",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-our-memories-ui-to-remove-any-quotation-mark-styling-from-the-memory-quote-text-and-make-the-quote-presentation-more-aesthetic-including-placing-the-heart-love-symbol-in-a-stable-intentional-position-not-appearing-to-float-awkwardly",
+      "title": "Update the “Our Memories” UI to remove any quotation-mark styling from the memory quote text and make the quote presentation more aesthetic, including placing the heart/love symbol in a stable, intentional position (not appearing to float awkwardly).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Show completion pop-up when all quiz answers are correct; pop-up text: “Baby, you got everything correct… and yes, Happy Valentine’s Day. 💕\\nI love you so much. 💖”",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Remove quotation marks from the “Our Memory” block content and restyle it to look more aesthetic; reposition the love/heart symbol so it isn’t floating awkwardly",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Fix Love Jar quiz progression and completion popup; restyle Our Memories quotes and heart icon placement",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

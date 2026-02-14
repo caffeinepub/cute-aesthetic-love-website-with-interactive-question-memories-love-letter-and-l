@@ -1,0 +1,66 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-14T06:22:25.170Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 3,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Update the Love Jar game so users can always advance to the next question after selecting an answer (even if the answer is wrong), and fix the current bug where clicking “Next Question” after getting question 1 wrong does not advance.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LoveJarGamePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LoveJarGamePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Change the Love Jar fill and completion logic so the jar fills only when an answer is correct, and show the completion pop-up only when all questions are answered correctly. The completion pop-up content must be exactly:\n\nBaby, you got everything correct… and yes, Happy Valentine’s Day. 💕\nI love you so much. 💖",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/LoveJarGamePage.tsx",
+          "frontend/src/config/copy.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/LoveJarGamePage.tsx",
+          "frontend/src/config/copy.ts"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Update the “Our Memories” UI to remove any quotation-mark styling from the memory quote text and make the quote presentation more aesthetic, including placing the heart/love symbol in a stable, intentional position (not appearing to float awkwardly).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/memories/MemoriesCarousel.tsx",
+          "frontend/src/pages/MemoriesPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/memories/MemoriesCarousel.tsx",
+          "frontend/src/pages/MemoriesPage.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/components/memories/MemoriesCarousel.tsx",
+    "frontend/src/config/copy.ts",
+    "frontend/src/pages/LoveJarGamePage.tsx",
+    "frontend/src/pages/MemoriesPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

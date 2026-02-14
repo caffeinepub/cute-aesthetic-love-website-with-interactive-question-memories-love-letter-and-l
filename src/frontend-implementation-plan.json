@@ -1,0 +1,68 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix Love Jar quiz progression/completion and restyle Memories quotes",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Ensure Love Jar quiz always advances after any answer selection, fixing the Q1 wrong-answer Next Question progression bug and resetting per-question UI state on advance.",
+      "acceptanceCriteria": [
+        "On Question 1, if the user selects a wrong option, the “Next Question” button is enabled and advances to Question 2 when clicked.",
+        "On Question 3, if the user selects a wrong option, the “Next Question” button is enabled and advances appropriately (or ends if it is the last question).",
+        "Advancing to the next question resets per-question UI state (selected option highlight and feedback) consistently.",
+        "No console errors occur when advancing between questions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoveJarGamePage.tsx",
+          "operation": "modify",
+          "description": "Refactor quiz progression so Next Question becomes enabled after any selection (including wrong answers), reliably advances for Q1/Q3, and resets per-question UI state (selectedAnswer/feedback and any per-question flags) on navigation to the next question without throwing console errors."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Adjust Love Jar scoring so the jar fills only for correct answers (max once per question) and show the celebration modal only when all questions are answered correctly, with the exact required message text.",
+      "acceptanceCriteria": [
+        "Selecting a wrong answer never increases the jar fill level.",
+        "Selecting a correct answer increases the jar fill level by 1 for that question, at most once per question.",
+        "The jar reaches 100% fill only when all questions have been answered correctly.",
+        "The celebration modal opens only after the final question is answered correctly AND all questions are correct.",
+        "The modal message text matches exactly (including punctuation, line break, and emojis):\nBaby, you got everything correct… and yes, Happy Valentine’s Day. 💕\nI love you so much. 💖"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/LoveJarGamePage.tsx",
+          "operation": "modify",
+          "description": "Update game state to track per-question correctness and compute/increment jarFillLevel only on first correct answer per question; ensure wrong answers never increment fill; trigger celebration only when the final question is answered correctly and all questions are marked correct."
+        },
+        {
+          "path": "frontend/src/config/copy.ts",
+          "operation": "modify",
+          "description": "Update the celebration modal message copy to match the required text exactly (including punctuation, line break, and emojis):\nBaby, you got everything correct… and yes, Happy Valentine’s Day. 💕\nI love you so much. 💖"
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Restyle the Our Memories quote callouts to remove decorative quotation-mark styling and anchor the heart/love symbol in a stable, intentional layout across breakpoints.",
+      "acceptanceCriteria": [
+        "No quote text in the Memories UI is displayed with leading/trailing quote characters (e.g., \", “, ”) unless they exist in the underlying copy text.",
+        "The quote callouts look visually cohesive (consistent padding, alignment, and spacing) and do not overlap awkwardly with the image on common breakpoints (mobile and desktop).",
+        "The heart/love icon used in the Memories quote callouts is aligned consistently (e.g., anchored within the callout layout) and does not appear detached or randomly floating."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/memories/MemoriesCarousel.tsx",
+          "operation": "modify",
+          "description": "Replace the current floating/absolute-positioned quote callouts with a cohesive, responsive layout (e.g., anchored within the card or placed in a grid/stack region) so they do not overlap the image; ensure the heart/love icon is consistently positioned within each callout; sanitize displayed quote strings to avoid adding/removing decorative leading/trailing quote marks unless present in the underlying copy."
+        },
+        {
+          "path": "frontend/src/pages/MemoriesPage.tsx",
+          "operation": "modify",
+          "description": "Adjust spacing/wrappers around the carousel as needed to accommodate the updated quote callout layout on mobile and desktop without overlap or awkward clipping."
+        }
+      ]
+    }
+  ]
+}

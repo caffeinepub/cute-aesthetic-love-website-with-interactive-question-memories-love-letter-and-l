@@ -1,0 +1,61 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-love-jar-game-so-users-can-always-advance-to-the-next-question-after-selecting-an-answer-even-if-the-answer-is-wrong-and-fix-the-current-bug-where-clicking-next-question-after-getting-question-1-wrong-does-not-advance",
+      "featureTitle": "Update the Love Jar game so users can always advance to the next question after selecting an answer (even if the answer is wrong), and fix the current bug where clicking “Next Question” after getting question 1 wrong does not advance.",
+      "files": [
+        "frontend/src/pages/LoveJarGamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-change-the-love-jar-fill-and-completion-logic-so-the-jar-fills-only-when-an-answer-is-correct-and-show-the-completion-pop-up-only-when-all-questions-are-answered-correctly-the-completion-pop-up-content-must-be-exactly-baby-you-got-everything-correct-and-yes-happy-valentine-s-day-i-love-you-so-much",
+      "featureTitle": "Change the Love Jar fill and completion logic so the jar fills only when an answer is correct, and show the completion pop-up only when all questions are answered correctly. The completion pop-up content must be exactly:\n\nBaby, you got everything correct… and yes, Happy Valentine’s Day. 💕\nI love you so much. 💖",
+      "files": [
+        "frontend/src/config/copy.ts",
+        "frontend/src/pages/LoveJarGamePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-our-memories-ui-to-remove-any-quotation-mark-styling-from-the-memory-quote-text-and-make-the-quote-presentation-more-aesthetic-including-placing-the-heart-love-symbol-in-a-stable-intentional-position-not-appearing-to-float-awkwardly",
+      "featureTitle": "Update the “Our Memories” UI to remove any quotation-mark styling from the memory quote text and make the quote presentation more aesthetic, including placing the heart/love symbol in a stable, intentional position (not appearing to float awkwardly).",
+      "files": [
+        "frontend/src/components/memories/MemoriesCarousel.tsx",
+        "frontend/src/pages/MemoriesPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

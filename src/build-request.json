@@ -1,0 +1,77 @@
+{
+  "kind": "build_request",
+  "title": "Fix Love Jar quiz progression and completion popup; restyle Our Memories quotes and heart icon placement",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the Love Jar game so users can always advance to the next question after selecting an answer (even if the answer is wrong), and fix the current bug where clicking “Next Question” after getting question 1 wrong does not advance.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "And also in fill me jar section 1st qn gets wrong the next question button appears as expected but when click nothing happened like it not going to the next question"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On Question 1, if the user selects a wrong option, the “Next Question” button is enabled and advances to Question 2 when clicked.",
+        "On Question 3, if the user selects a wrong option, the “Next Question” button is enabled and advances appropriately (or ends if it is the last question).",
+        "Advancing to the next question resets per-question UI state (selected option highlight and feedback) consistently.",
+        "No console errors occur when advancing between questions."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Change the Love Jar fill and completion logic so the jar fills only when an answer is correct, and show the completion pop-up only when all questions are answered correctly. The completion pop-up content must be exactly:\n\nBaby, you got everything correct… and yes, Happy Valentine’s Day. 💕\nI love you so much. 💖",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "If gets all the right answer then jar get filled and a pop up window come and saying yaaah... \"Baby, you got everything correct… and yes—Happy Valentine’s Day. 💕\nI love you so much. 💖\"\n\nThe pop up window content is \n\"Baby, you got everything correct… and yes, Happy Valentine’s Day. 💕\nI love you so much. 💖\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "Selecting a wrong answer never increases the jar fill level.",
+        "Selecting a correct answer increases the jar fill level by 1 for that question, at most once per question.",
+        "The jar reaches 100% fill only when all questions have been answered correctly.",
+        "The celebration modal opens only after the final question is answered correctly AND all questions are correct.",
+        "The modal message text matches exactly (including punctuation, line break, and emojis):\nBaby, you got everything correct… and yes, Happy Valentine’s Day. 💕\nI love you so much. 💖"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Update the “Our Memories” UI to remove any quotation-mark styling from the memory quote text and make the quote presentation more aesthetic, including placing the heart/love symbol in a stable, intentional position (not appearing to float awkwardly).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "And please remove quotes in the our memory block and make it aesthetic... And love symbol need to in good position it's just floating around doesn't look good put it in a good way..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "No quote text in the Memories UI is displayed with leading/trailing quote characters (e.g., \", “, ”) unless they exist in the underlying copy text.",
+        "The quote callouts look visually cohesive (consistent padding, alignment, and spacing) and do not overlap awkwardly with the image on common breakpoints (mobile and desktop).",
+        "The heart/love icon used in the Memories quote callouts is aligned consistently (e.g., anchored within the callout layout) and does not appear detached or randomly floating."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (read-only).",
+    "Do not edit immutable hook/bootstrap files (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx).",
+    "Keep backend as-is unless strictly necessary (the issue is frontend-only)."
+  ],
+  "nonGoals": [
+    "Adding new quiz questions or changing existing question text/options beyond what is required for the completion message.",
+    "Adding new authentication, backend storage, or server-side scoring."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

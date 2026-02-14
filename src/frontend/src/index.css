@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1rem;
+        /* Warm pink/peach palette for cute aesthetic */
+        --background: 0.98 0.02 15;
+        --foreground: 0.25 0.03 15;
+        --card: 1 0.015 15;
+        --card-foreground: 0.25 0.03 15;
+        --popover: 1 0.015 15;
+        --popover-foreground: 0.25 0.03 15;
+        --primary: 0.72 0.18 0;
+        --primary-foreground: 1 0.01 15;
+        --secondary: 0.95 0.04 30;
+        --secondary-foreground: 0.35 0.04 15;
+        --muted: 0.96 0.02 20;
+        --muted-foreground: 0.55 0.02 15;
+        --accent: 0.88 0.12 45;
+        --accent-foreground: 0.3 0.03 15;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.92 0.03 20;
+        --input: 0.92 0.03 20;
+        --ring: 0.72 0.18 0;
+        --love: 0.65 0.22 5;
+        --love-light: 0.92 0.08 10;
+    }
+
+    .dark {
+        --background: 0.18 0.02 15;
+        --foreground: 0.95 0.02 15;
+        --card: 0.22 0.02 15;
+        --card-foreground: 0.95 0.02 15;
+        --popover: 0.22 0.02 15;
+        --popover-foreground: 0.95 0.02 15;
+        --primary: 0.75 0.18 0;
+        --primary-foreground: 0.15 0.02 15;
+        --secondary: 0.28 0.03 20;
+        --secondary-foreground: 0.95 0.02 15;
+        --muted: 0.28 0.02 20;
+        --muted-foreground: 0.65 0.02 15;
+        --accent: 0.45 0.12 45;
+        --accent-foreground: 0.95 0.02 15;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.95 0.02 15;
+        --border: 0.32 0.02 20;
+        --input: 0.32 0.02 20;
+        --ring: 0.75 0.18 0;
+        --love: 0.68 0.22 5;
+        --love-light: 0.35 0.08 10;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+}
+
+@layer utilities {
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .animate-float-delayed {
+        animation: float 3s ease-in-out 1.5s infinite;
+    }
+    
+    .animate-heart-beat {
+        animation: heartbeat 1.5s ease-in-out infinite;
+    }
+    
+    .animate-sparkle {
+        animation: sparkle 2s ease-in-out infinite;
+    }
+    
+    .animate-gentle-bounce {
+        animation: gentleBounce 2s ease-in-out infinite;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+    }
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes gentleBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-in-up {
+    animation: slideInUp 0.6s ease-out forwards;
+}
